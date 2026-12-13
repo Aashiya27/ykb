@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100e1a">
+    <meta name="description" content="A little birthday quiz, made with love.">
+    <title>A Birthday Quiz for Yasmeen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="sparkle sparkle-one" aria-hidden="true">✦</div>
+    <div class="sparkle sparkle-two" aria-hidden="true">✧</div>
+    <div class="sparkle sparkle-three" aria-hidden="true">✧</div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Yasmeen's birthday quiz home">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>made just for you</span>
+      </a>
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span id="music-label">Play piano</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="screen welcome-screen is-visible" id="welcome-screen" aria-labelledby="welcome-title">
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="moon">✦</div>
+          <span class="art-flower flower-one">✿</span>
+          <span class="art-flower flower-two">❀</span>
+          <span class="art-star star-one">✧</span>
+          <span class="art-star star-two">✦</span>
+        </div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> a little birthday surprise <span class="eyebrow-line"></span></p>
+        <h1 id="welcome-title">For the girl<br>who <em>takes care of everyone.</em></h1>
+        <p class="intro-copy">A tiny journey through your favorite worlds, made to celebrate the wonderful person you are.</p>
+        <div class="welcome-details">
+          <span><span aria-hidden="true">♡</span> 32 questions</span>
+          <span class="detail-divider" aria-hidden="true"></span>
+          <span>one birthday wish</span>
+        </div>
+        <button class="primary-button" id="start-button" type="button">
+          <span>Begin your little adventure</span>
+          <span class="button-arrow" aria-hidden="true"></span>
+        </button>
+        <p class="music-hint">Best enjoyed with the piano on ♡</p>
+      </section>
+
+      <section class="screen quiz-screen" id="quiz-screen" aria-labelledby="quiz-title" hidden>
+        <div class="quiz-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> the birthday quiz <span class="eyebrow-line"></span></p>
+          <h1 id="quiz-title">Let's see what you <em>remember.</em></h1>
+          <p class="quiz-subtitle">No pressure, just your favorite stories, a suspicious little detour, and birthday magic.</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="question-count">Question 1 of 32</span>
+            <span id="score-count">♡ 0 points</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" id="progress-track">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+        </div>
+        <div class="question-layout">
+          <aside class="question-visual" aria-label="Artwork for the current question">
+            <span class="art-sparkle art-sparkle-one" aria-hidden="true">✧</span>
+            <img class="question-art" id="question-art" alt="">
+            <span class="art-sparkle art-sparkle-two" aria-hidden="true">♡</span>
+          </aside>
+          <article class="question-card" aria-live="polite">
+            <div class="question-kicker">
+              <span class="question-number" id="question-number">01</span>
+              <span class="title-pill" id="title-pill"></span>
+            </div>
+            <h2 id="question-text" tabindex="-1"></h2>
+            <div class="answer-list" id="answer-list"></div>
+            <p class="answer-feedback" id="answer-feedback" aria-live="polite"></p>
+            <div class="question-actions">
+              <button class="text-button back-button" id="back-button" type="button" hidden>← Previous question</button>
+              <button class="primary-button next-button" id="next-button" type="button">
+                <span>Next question</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+        </div>
+        <p class="quiz-footnote">A little love is hidden in every answer <span aria-hidden="true">♡</span></p>
+      </section>
+
+      <section class="screen interlude-screen" id="prank-screen" aria-labelledby="prank-title" hidden>
+        <div class="interlude-art" aria-hidden="true">🎁</div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> totally normal quiz break <span class="eyebrow-line"></span></p>
+        <h1 id="prank-title">A tiny <em>plot twist.</em></h1>
+        <p class="interlude-copy">Yasmeen, your prize is... one suspiciously difficult question. Yes, this is definitely how presents work. Don't look at us like that.</p>
+        <p class="interlude-note">Answer the Vincenzo challenge to meet your surprise guest ♡</p>
+        <div class="interlude-actions">
+          <button class="text-button" id="prank-back-button" type="button">← Back to the quiz</button>
+          <button class="primary-button" id="present-button" type="button"><span>Fine, show me the “prize”</span><span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <section class="screen interlude-screen present-screen" id="parrot-screen" aria-labelledby="parrot-title" hidden>
+        <div class="parrot-portrait" aria-hidden="true">
+          <svg class="parrot-art" viewBox="0 0 220 220" focusable="false">
+            <path d="M91 145 68 199l35-13 9-42zm23 0 9 52 28-28-19-34z" fill="#e5a84d"/>
+            <path d="M71 145C49 119 54 72 76 49c20-21 51-21 70 0 22 23 27 70 5 96-20 23-59 24-80 0Z" fill="#34a765"/>
+            <path d="M77 83c-4-23 11-43 34-45 21-2 38 12 41 33-16 18-47 25-75 12Z" fill="#a9db7c"/>
+            <circle cx="132" cy="64" r="8" fill="#fff5dc"/>
+            <circle cx="134" cy="64" r="4.5" fill="#292235"/>
+            <circle cx="135.5" cy="62.5" r="1.5" fill="#fff"/>
+            <path d="M149 72c23-2 31 10 14 22l-16 5-7-13Z" fill="#f3a342"/>
+            <g class="parrot-wing parrot-wing-left">
+              <path d="M78 87C52 66 27 77 23 103c-4 25 19 45 47 34 17-13 18-34 8-50Z" fill="#42b86f"/>
+              <path d="m34 99 29 19M33 112l25 17" fill="none" stroke="#a9db7c" stroke-linecap="round" stroke-width="4"/>
+            </g>
+            <g class="parrot-wing parrot-wing-right">
+              <path d="M142 87c26-21 51-10 55 16 4 25-19 45-47 34-17-13-18-34-8-50Z" fill="#238b5b"/>
+              <path d="m186 99-29 19m30-6-25 17" fill="none" stroke="#a9db7c" stroke-linecap="round" stroke-width="4"/>
+            </g>
+            <path d="M101 163v12m17-12v12m-12 0-7 4m19-4 7 4" fill="none" stroke="#f3a342" stroke-linecap="round" stroke-width="5"/>
+          </svg>
+          <i>♡</i>
+        </div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> an important birthday announcement <span class="eyebrow-line"></span></p>
+        <h1 id="parrot-title">A little <em>birthday wave!</em></h1>
+        <p class="parrot-message">“Hello Yasmeen! Happy birthday to you!”</p>
+        <p class="interlude-copy">Our feathered friend has been practicing all day. It would like you to know it expects cake as payment.</p>
+        <button class="primary-button" id="continue-button" type="button"><span>Back to your story marathon</span><span aria-hidden="true">↗</span></button>
+      </section>
+
+      <section class="screen birthday-screen" id="birthday-screen" aria-labelledby="birthday-title" hidden>
+        <div class="birthday-art" aria-hidden="true">
+          <span class="birthday-flower">✿</span>
+          <span class="birthday-sparkle sparkle-left">✧</span>
+          <span class="birthday-sparkle sparkle-right">✦</span>
+          <span class="birthday-heart">♡</span>
+        </div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> you made it, birthday girl <span class="eyebrow-line"></span></p>
+        <h1 id="birthday-title">Happy Birthday,<br><em>Yasmeen!</em></h1>
+        <p class="birthday-message">To someone whose honesty makes her rare, and whose clear mind and kind heart make her unforgettable: may your next chapter be every bit as beautiful as the stories you love.</p>
+        <p class="birthday-wish">May it bring you big-screen adventures, butterflies, plot twists worth staying up for, and all the happiness you deserve.</p>
+        <div class="score-note" id="final-score"></div>
+        <div class="birthday-signoff">with so much love <span aria-hidden="true">♡</span></div>
+        <button class="text-button" id="replay-button" type="button">Play again <span aria-hidden="true">↺</span></button>
+      </section>
+    </main>
+    <footer class="page-footer">
+      <span>for your next trip through the story worlds you love</span>
+      <span class="footer-heart" aria-hidden="true">♡</span>
+    </footer>
+    <p class="sr-only" id="music-status" aria-live="polite"></p>
+  </body>
+</html>
